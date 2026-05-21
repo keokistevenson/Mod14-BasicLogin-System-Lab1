@@ -29,17 +29,21 @@ const userSchema = new mongoose.Schema({
 
 // Set up pre-save middleware to create password
 userSchema.pre("save", async function (next) {
-  if (this.isNew || this.isModified("password")) {
-    const saltRounds = 10;
-    this.password = await bcrypt.hash(this.password, saltRounds);
-  }
- 
-  next();
+    try {
+        if (this.isNew || this.isModified("password")) {
+            const saltRounds = 10;
+            this.password = await bcrypt.hash(this.password, saltRounds);
+        }
+
+        next();
+    } catch (error) {
+        next(error);
+    }
 });
 
 // Compare the incoming password with the hashed password
 userSchema.methods.isCorrectPassword = async function (password) {
-  return bcrypt.compare(password, this.password);
+    return bcrypt.compare(password, this.password);
 };
 
 // Create the User model
