@@ -37,7 +37,10 @@ userSchema.pre("save", async function (next) {
   next();
 });
 
-
+// Compare the incoming password with the hashed password
+userSchema.methods.isCorrectPassword = async function (password) {
+  return bcrypt.compare(password, this.password);
+};
 
 // Create the User model
 const User = mongoose.model("User", userSchema);
