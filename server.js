@@ -5,7 +5,7 @@ const app = express();
 
 require("dotenv").config();
 const port = process.env.PORT || 3001;
-
+const connectDB = require("./db/connection");
 const basicRoutes =require("./routes/basicRoutes");
 
 // MIDDLEWARE
@@ -13,7 +13,7 @@ app.use(express.json());  // Necessary to automatically parse JSON into JavaScri
 app.use(express.urlencoded({ extended: true })); // Used for old school HTML form submissions. Content-Type: application/x-www-form-urlencoded
 
 // DATABASE
-const connectDB = require("./db/connection");
+
 connectDB();
 
 // ROUTES
