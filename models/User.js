@@ -28,3 +28,6 @@ const userSchema = new mongoose.Schema({
 // Create the User model
 const User = mongoose.model("User", userSchema);
 module.exports = User;
+
+// if you start with require(), then end with  module.exports → CommonJS
+// if you start with import, then end with export default → ES Modules (ESM)
