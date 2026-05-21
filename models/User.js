@@ -1,7 +1,9 @@
 
 // Import/load mongoose library
 // import { Schema, model } from "mongoose";  // Same thing. Import only what you need.
+// import bcrypt from "bcrypt";
 const mongoose = require("mongoose");
+const bcrypt = require("bcrypt");
 
 // Define the User schema
 const userSchema = new mongoose.Schema({
@@ -29,5 +31,6 @@ const userSchema = new mongoose.Schema({
 const User = mongoose.model("User", userSchema);
 module.exports = User;
 
+// Mixing them can create weird issues unless you really understand Node module interoperability.
 // if you start with require(), then end with  module.exports → CommonJS
 // if you start with import, then end with export default → ES Modules (ESM)
