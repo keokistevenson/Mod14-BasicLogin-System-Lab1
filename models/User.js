@@ -1,0 +1,30 @@
+
+// Import/load mongoose library
+// import { Schema, model } from "mongoose";  // Same thing. Import only what you need.
+const mongoose = require("mongoose");
+
+// Define the User schema
+const userSchema = new mongoose.Schema({
+    username: {
+        type: String,
+        required: [true, 'username is required.'],
+        unique: true,
+        trim: true
+    },
+    email: {
+        type: String,
+        required: [true, 'Email is required.'],
+        match: [/.+@.+\..+/, "Must match an email address!"],
+        unique: true,
+        trim: true
+    },
+    password: {
+        type: String,
+        required: [true, 'Password is required.'],
+        minlength: [8, 'Password must be at least 8 characters.']
+    },
+});
+
+// Create the User model
+const User = mongoose.model("User", userSchema);
+module.exports = User;
